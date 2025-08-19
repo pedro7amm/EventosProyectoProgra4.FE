@@ -1,0 +1,142 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+    <ion-item>
+      <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+      <ion-title>Administración de Eventos</ion-title>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="eventoForm" (ngSubmit)="registrarEvento()">
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input formControlName="nombre"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Descripción</ion-label>
+      <ion-input formControlName="descripcion"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Fecha y hora</ion-label>
+      <ion-datetime displayFormat="YYYY-MM-DD HH:mm" formControlName="fechaHora"></ion-datetime>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Fecha de venta</ion-label>
+      <ion-datetime displayFormat="YYYY-MM-DD" formControlName="fechaDeVenta"></ion-datetime>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Lugar (Recinto)</ion-label>
+      <ion-select formControlName="idRecinto" (ionChange)="onRecintoChange($event)">
+        <ion-select-option *ngFor="let recinto of listaRecintos" [value]="recinto.idRecintos">
+          {{ recinto.nombre }} - {{ recinto.direccion }}
+        </ion-select-option>
+      </ion-select>
+      <ion-button color="primary" routerLink="/recintos-crud" fill="outline" size="small">
+        Agregar Recinto
+      </ion-button>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Aforo</ion-label>
+      <ion-input type="number" formControlName="aforo" [disabled]="true"></ion-input>
+    </ion-item>
+
+    
+
+    <ion-item>
+      <ion-label position="floating">URL de imagen</ion-label>
+      <ion-input formControlName="url" placeholder="assets/img/mi-imagen.jpg"></ion-input>
+    </ion-item>
+    <ion-note color="medium" *ngIf="eventoForm.get('url')?.invalid && eventoForm.get('url')?.touched">
+      Debe iniciar con "assets/img/" y terminar en .jpg, .jpeg, .png, .gif, .webp o .svg
+    </ion-note>
+
+    <ion-item>
+      <ion-label position="floating">Promotor (ID)</ion-label>
+      <ion-input type="number" formControlName="promotor"></ion-input>
+    </ion-item>
+
+    <ion-button expand="full" type="submit" [disabled]="!eventoForm.valid" class="ion-margin-top">
+      Registrar Evento
+    </ion-button>
+  </form>
+  <ion-item-divider class="ion-margin-top">
+    <ion-label>Filtros</ion-label>
+  </ion-item-divider>
+
+  <ion-item>
+    <ion-label>Fecha del evento</ion-label>
+    <ion-datetime displayFormat="YYYY-MM-DD" [(ngModel)]="filtroFecha" name="filtroFecha"
+      (ionChange)="aplicarFiltros()"></ion-datetime>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Recinto</ion-label>
+    <ion-select [(ngModel)]="filtroRecinto" name="filtroRecinto" (ionChange)="aplicarFiltros()">
+      <ion-select-option [value]="null">Todos</ion-select-option>
+      <ion-select-option *ngFor="let recinto of listaRecintos" [value]="recinto.idRecintos">
+        {{ recinto.nombre }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Promotor (ID)</ion-label>
+    <ion-input type="number" [(ngModel)]="filtroPromotor" name="filtroPromotor"
+      (ionChange)="aplicarFiltros()"></ion-input>
+  </ion-item>
+  <ion-list class="ion-margin-top">
+    <ion-item *ngFor="let evento of listaFiltrada">
+      <ion-thumbnail slot="start" *ngIf="$any(evento).url || $any(evento).Url">
+        <ion-img [src]="$any(evento).url || $any(evento).Url" alt="imagen evento"></ion-img>
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ evento.nombre }}</h2>
+        <p>{{ evento.descripcion }}</p>
+        <p>ID: {{ evento.idEventos }}</p>
+        <p>Fecha: {{ evento.fechaHora | date:'short' }}</p>
+        <p>Fecha de venta: {{ evento.fechaDeVenta | date:'short' }}</p>
+        <p>Recinto: {{ recintoIdANombre[$any(evento).idRecinto] || $any(evento).idRecinto }}</p>
+        <p>Aforo: {{ evento.aforo }}</p>
+        <p>Promotor (ID): {{ evento.promotor }}</p>
+        <p>Estado venta: {{ nombreEstadoVenta(evento.catalogoEstadoVenta_idCatalogoEstadoVenta || evento.CatalogoEstadoVenta_idCatalogoEstadoVenta) }}</p>
+        <p>URL: {{ evento.url || evento.Url }}</p>
+      </ion-label>
+
+      <ion-button color="primary" fill="outline" size="small" (click)="editarEvento(evento)">
+        Editar
+      </ion-button>
+      <ion-button color="danger" fill="outline" size="small" (click)="eliminarEvento(evento)">
+        Eliminar
+      </ion-button>
+    </ion-item>
+  </ion-list>
+  <ion-footer>
+    <ion-grid class="ion-text-center ion-padding">
+      <ion-row class="ion-align-items-center">
+        <ion-col>
+          <p class="footer-text">App - Eventos</p>
+          <p class="footer-text">V 0.1 - 2025</p>
+        </ion-col>
+        <ion-col>
+          <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+          <p class="footer-text">© 2025. Todos los derechos reservados.</p>
+        </ion-col>
+        <ion-col>
+          <p class="footer-text"><strong>Equipo Desarrollo:</strong></p>
+          <p class="footer-text">James Marin - BED</p>
+          <p class="footer-text">Sebastian Marin - Fullstack</p>
+          <p class="footer-text">Pedro Melendez - FED y DBA</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+</ion-content>

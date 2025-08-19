@@ -1,0 +1,7 @@
+{
+  "name": "AdministracionProyecto.FE",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

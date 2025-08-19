@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+    <ion-item>
+      <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+      <ion-title>Tiquetes</ion-title>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Tiquetes</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row class="ion-text-center" style="font-weight: bold;">
+          <ion-col size="3">ID</ion-col>
+          <ion-col size="3">Evento</ion-col>
+          <ion-col size="3">Asiento</ion-col>
+          <ion-col size="3">Fecha Emisión</ion-col>
+        </ion-row>
+        <ion-row *ngFor="let t of tiquetes" class="ion-text-center">
+          <ion-col size="3">{{ t.id }}</ion-col>
+          <ion-col size="3">{{ t.evento }}</ion-col>
+          <ion-col size="3">{{ t.asiento }}</ion-col>
+          <ion-col size="3">{{ t.fecha | date:'short' }}</ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+
+  <ion-footer>
+    <ion-grid class="ion-text-center ion-padding">
+      <ion-row class="ion-align-items-center">
+        <ion-col>
+          <p class="footer-text">App - Eventos</p>
+          <p class="footer-text">V 0.1 - 2025</p>
+        </ion-col>
+        <ion-col>
+          <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+          <p class="footer-text">© 2025. Todos los derechos reservados.</p>
+        </ion-col>
+        <ion-col>
+          <p class="footer-text"><strong>Equipo Desarrollo:</strong></p>
+          <p class="footer-text">James Marin - BED</p>
+          <p class="footer-text">Sebastian Marin - Fullstack</p>
+          <p class="footer-text">Pedro Melendez - FED y DBA</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+</ion-content>

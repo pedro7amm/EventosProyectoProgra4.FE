@@ -1,0 +1,100 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+    <ion-item>
+      <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+      <ion-title>Administración de Asientos</ion-title>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Crear asiento</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="asientosForm" (ngSubmit)="registrarAsiento()">
+        <ion-item>
+          <ion-label position="floating">Número de asiento</ion-label>
+          <ion-input type="text" formControlName="numeroAsiento"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Evento (ID)</ion-label>
+          <ion-input type="number" formControlName="idEvento"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Recinto (ID)</ion-label>
+          <ion-input type="number" formControlName="recinto"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Categoría (ID)</ion-label>
+          <ion-input type="number" formControlName="categoriaAsiento"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Estado (ID)</ion-label>
+          <ion-input type="number" formControlName="catalogoEstadoAsiento_idCatalogoEstadoAsiento"></ion-input>
+        </ion-item>
+        <ion-button expand="full" type="submit" [disabled]="!asientosForm.valid">Registrar Asiento</ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Listado de asientos</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row class="ion-text-center" style="font-weight: bold;">
+          <ion-col>Número</ion-col>
+          <ion-col>Evento</ion-col>
+          <ion-col>Recinto</ion-col>
+          <ion-col>Categoría</ion-col>
+          <ion-col>Estado</ion-col>
+          <ion-col>Acciones</ion-col>
+        </ion-row>
+        <ion-row *ngFor="let asiento of listaAsientos" class="ion-text-center">
+          <ion-col>{{ asiento.numeroAsiento }}</ion-col>
+          <ion-col>{{ asiento.idEvento }}</ion-col>
+          <ion-col>{{ asiento.recinto }}</ion-col>
+          <ion-col>{{ asiento.categoriaAsiento }}</ion-col>
+          <ion-col>{{ asiento.catalogoEstadoAsiento_idCatalogoEstadoAsiento }}</ion-col>
+          <ion-col>
+            <ion-button color="warning" size="small" (click)="editarAsiento(asiento)">
+              <ion-icon name="create-outline"></ion-icon>
+            </ion-button>
+            <ion-button color="danger" size="small" (click)="eliminarAsiento(asiento)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="full" routerLink="/eventos-crud" class="ion-margin-top">Volver a Eventos</ion-button>
+
+  <ion-footer>
+    <ion-grid class="ion-text-center ion-padding">
+      <ion-row class="ion-align-items-center">
+        <ion-col>
+          <p class="footer-text">App - Eventos</p>
+          <p class="footer-text">V 0.1 - 2025</p>
+        </ion-col>
+        <ion-col>
+          <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+          <p class="footer-text">© 2025. Todos los derechos reservados.</p>
+        </ion-col>
+        <ion-col>
+          <p class="footer-text"><strong>Equipo Desarrollo:</strong></p>
+          <p class="footer-text">James Marin - BED</p>
+          <p class="footer-text">Sebastian Marin - Fullstack</p>
+          <p class="footer-text">Pedro Melendez - FED y DBA</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+</ion-content>

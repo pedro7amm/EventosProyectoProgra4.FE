@@ -1,0 +1,68 @@
+
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+    <ion-item>
+      <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+      <ion-title>Reportes</ion-title>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-card>
+    <ion-card-header class="ion-justify-content-between ion-align-items-center" style="display:flex;gap:8px;">
+      <ion-card-title>Reporte de Eventos</ion-card-title>
+      <div>
+        <ion-button fill="outline" size="small" (click)="descargarExcel()">Descargar Excel</ion-button>
+        <ion-button fill="outline" size="small" (click)="descargarPDF()">Descargar PDF</ion-button>
+      </div>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row class="ion-text-center" style="font-weight: bold;">
+          <ion-col>Evento</ion-col>
+          <ion-col>Fecha</ion-col>
+          <ion-col>Recinto</ion-col>
+          <ion-col>Tiquetes vendidos</ion-col>
+          <ion-col>Ingresos</ion-col>
+        </ion-row>
+        <ion-row *ngFor="let r of reportes" class="ion-text-center">
+          <ion-col>{{ r.evento }}</ion-col>
+          <ion-col>{{ r.fechaHora | date:'short' }}</ion-col>
+          <ion-col>{{ r.recinto }}</ion-col>
+          <ion-col>{{ r.tiquetes }}</ion-col>
+          <ion-col>{{ r.ingresos | currency:'CRC' }}</ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-footer>
+    <ion-grid class="ion-text-center ion-padding">
+      <ion-row class="ion-align-items-center">
+
+        <ion-col>
+          <p class="footer-text">App - Eventos</p>
+          <p class="footer-text">V 0.1 - 2025</p>
+        </ion-col>
+
+        <ion-col>
+          <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo">
+          </ion-img>
+          <p class="footer-text">© 2025. Todos los derechos reservados.</p>
+        </ion-col>
+
+        <ion-col>
+          <p class="footer-text"><strong>Equipo Desarrollo:</strong></p>
+          <p class="footer-text">James Marin - BED</p>
+          <p class="footer-text">Sebastian Marin - Fullstack</p>
+          <p class="footer-text">Pedro Melendez - FED y DBA</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+</ion-content>

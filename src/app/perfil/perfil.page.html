@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+    <ion-item>
+      <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+      <ion-title>Perfil</ion-title>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Mi perfil</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="perfilForm" (ngSubmit)="guardar()">
+        <ion-item>
+          <ion-label position="floating">Correo</ion-label>
+          <ion-input type="email" formControlName="correoElectronico"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input type="password" formControlName="contrasennaHash"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Nombre</ion-label>
+          <ion-input type="text" formControlName="nombre"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Apellido 1</ion-label>
+          <ion-input type="text" formControlName="apellido1"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Apellido 2</ion-label>
+          <ion-input type="text" formControlName="apellido2"></ion-input>
+        </ion-item>
+        <ion-button class="ion-margin-top" expand="block" type="submit" [disabled]="!perfilForm.valid">Guardar</ion-button>
+      </form>
+      <ion-button class="ion-margin-top" expand="block" fill="outline" (click)="irHistorial()">Ver historial</ion-button>
+      <ion-button class="ion-margin-top" expand="block" fill="outline" (click)="irTiquetes()">Ver tiquetes</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-footer>
+    <ion-grid class="ion-text-center ion-padding">
+      <ion-row class="ion-align-items-center">
+        <ion-col>
+          <p class="footer-text">App - Eventos</p>
+          <p class="footer-text">V 0.1 - 2025</p>
+        </ion-col>
+        <ion-col>
+          <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+          <p class="footer-text">© 2025. Todos los derechos reservados.</p>
+        </ion-col>
+        <ion-col>
+          <p class="footer-text"><strong>Equipo Desarrollo:</strong></p>
+          <p class="footer-text">James Marin - BED</p>
+          <p class="footer-text">Sebastian Marin - Fullstack</p>
+          <p class="footer-text">Pedro Melendez - FED y DBA</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+</ion-content>

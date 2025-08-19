@@ -1,0 +1,13 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { HistorialPage } from './historial.page';
+import { HistorialPageRoutingModule } from './historial-routing.module';
+
+@NgModule({
+  imports: [CommonModule, FormsModule, IonicModule, HistorialPageRoutingModule, HistorialPage]
+})
+export class HistorialPageModule {}
+
+

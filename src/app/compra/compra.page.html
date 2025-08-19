@@ -1,0 +1,156 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+    <ion-item>
+      <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+      <ion-title>Compra</ion-title>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Evento</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid *ngIf="evento">
+        <ion-row class="ion-align-items-start">
+          <ion-col size="12" size-md="8">
+            <h2>{{ evento.nombre }}</h2>
+            <p>{{ evento.descripcion }}</p>
+            <p>Fecha y hora: {{ evento.fechaHora | date:'short' }}</p>
+            <p>Recinto: {{ recintoNombre || evento.idRecinto }}</p>
+            <p>Aforo: {{ evento.aforo }}</p>
+            <p>Fecha de venta: {{ evento.fechaDeVenta | date:'shortDate' }}</p>
+            <p>Promotor: {{ promotorNombre || evento.promotor }}</p>
+            <p>Estado venta: {{ nombreEstadoVenta(evento.catalogoEstadoVenta_idCatalogoEstadoVenta) }}</p>
+          </ion-col>
+          <ion-col size="12" size-md="4" class="ion-text-center ion-text-md-end">
+            <ion-img *ngIf="evento.url || $any(evento).Url" [src]="evento.url || $any(evento).Url" alt="imagen evento"></ion-img>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Selecciona tus entradas</ion-card-title>
+      <ion-text color="medium" *ngIf="!estaEnVenta">
+        <p>Este evento no está en venta actualmente.</p>
+      </ion-text>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="compraForm" (ngSubmit)="crearCompra()">
+        <ion-item>
+          <ion-label position="stacked">Fecha compra</ion-label>
+          <ion-input [value]="compraForm.get('fechaCompra')?.value | date:'short'" readonly></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Categoría de asiento</ion-label>
+          <ion-select interface="popover" placeholder="Selecciona" (ionChange)="onSeleccionCategoria($event.detail.value)">
+            <ion-select-option *ngFor="let c of categoriasDisponibles" [value]="c.idCategoriaAsientos">
+              {{ c.nombreTipo }} - {{ c.precio | currency:'CRC' }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Selecciona asientos</ion-label>
+          <ion-select interface="popover" [multiple]="true" placeholder="Selecciona" (ionChange)="onSeleccionAsientos($event.detail.value)">
+            <ion-select-option *ngFor="let a of asientosDisponibles" [value]="a.idAsientos">
+              {{ a.numeroAsiento }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Total</ion-label>
+          <ion-input [value]="totalCalculado | currency:'CRC'" readonly></ion-input>
+        </ion-item>
+        <ion-button expand="block" color="medium" class="ion-margin-top" (click)="crearReserva()">Crear reserva (15 min)</ion-button>
+        <ion-item>
+          <ion-label position="stacked">Método de pago</ion-label>
+          <ion-select interface="popover" formControlName="catalogoMetodoPago_idCatalogoMetodoPago">
+            <ion-select-option [value]="1">Tarjeta crédito/débito</ion-select-option>
+            <ion-select-option [value]="2">PayPal</ion-select-option>
+            <ion-select-option [value]="3">Stripe</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ng-container *ngIf="metodoPago === 1">
+          <ion-item>
+            <ion-label position="stacked">Número de tarjeta</ion-label>
+            <ion-input inputmode="numeric" placeholder="4111 1111 1111 1111"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Titular</ion-label>
+            <ion-input placeholder="Como aparece en la tarjeta"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Vencimiento (MM/AA)</ion-label>
+            <ion-input inputmode="numeric" placeholder="12/28"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">CVV</ion-label>
+            <ion-input inputmode="numeric" placeholder="123"></ion-input>
+          </ion-item>
+        </ng-container>
+
+        <ng-container *ngIf="metodoPago === 2">
+          <ion-item>
+            <ion-label position="stacked">Correo PayPal</ion-label>
+            <ion-input type="email" placeholder="tu-correo@paypal.com"></ion-input>
+          </ion-item>
+        </ng-container>
+
+        <ng-container *ngIf="metodoPago === 3">
+          <ion-item>
+            <ion-label position="stacked">Correo</ion-label>
+            <ion-input type="email" placeholder="cliente@correo.com"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Teléfono</ion-label>
+            <ion-input type="tel" placeholder="+506 8888-8888"></ion-input>
+          </ion-item>
+        </ng-container>
+        <ion-button expand="block" class="ion-margin-top" type="submit" [disabled]="!compraForm.valid || !estaEnVenta">Crear compra</ion-button>
+        
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="mostrarQR">
+    <ion-card-header>
+      <ion-card-title>Tu código QR</ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="ion-text-center">
+      <qrcode [qrdata]="qrData" [width]="200" [errorCorrectionLevel]="'M'"></qrcode>
+      <p class="ion-margin-top">Presenta este código en la entrada del evento.</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-footer>
+    <ion-grid class="ion-text-center ion-padding">
+      <ion-row class="ion-align-items-center">
+        <ion-col>
+          <p class="footer-text">App - Eventos</p>
+          <p class="footer-text">V 0.1 - 2025</p>
+        </ion-col>
+        <ion-col>
+          <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+          <p class="footer-text">© 2025. Todos los derechos reservados.</p>
+        </ion-col>
+        <ion-col>
+          <p class="footer-text"><strong>Equipo Desarrollo:</strong></p>
+          <p class="footer-text">James Marin - BED</p>
+          <p class="footer-text">Sebastian Marin - Fullstack</p>
+          <p class="footer-text">Pedro Melendez - FED y DBA</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+</ion-content>
+
+

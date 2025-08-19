@@ -1,0 +1,92 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false"></ion-menu-button>
+    </ion-buttons>
+    <ion-item>
+      <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+      <ion-title>Historial</ion-title>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Compras</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-grid>
+              <ion-row class="ion-text-center" style="font-weight: bold;">
+                <ion-col size="4">Fecha</ion-col>
+                <ion-col size="4">Monto</ion-col>
+                <ion-col size="4">Método Pago</ion-col>
+              </ion-row>
+              <ion-row *ngFor="let c of compras" class="ion-text-center">
+                <ion-col size="4">{{ c.fechaCompra | date:'short' }}</ion-col>
+                <ion-col size="4">{{ c.montoTotal | currency:'CRC' }}</ion-col>
+                <ion-col size="4">{{ c.catalogoMetodoPago_idCatalogoMetodoPago }}</ion-col>
+                <ion-col size="4">
+                  <ion-button expand="block" fill="outline" (click)="irTiquetes()">Ver tiquetes</ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" size-md="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Reservas</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-grid>
+              <ion-row class="ion-text-center" style="font-weight: bold;">
+                <ion-col size="4">Inicio</ion-col>
+                <ion-col size="4">Tiempo restante</ion-col>
+                <ion-col size="4">Acción</ion-col>
+              </ion-row>
+              <ion-row *ngFor="let r of reservas" class="ion-text-center">
+                <ion-col size="4">{{ r.fechaHoraInicio | date:'short' }}</ion-col>
+                <ion-col size="4">
+                  <ng-container *ngIf="esActiva(r); else exp">
+                    {{ formatearTiempo(msRestantes(r)) }}
+                  </ng-container>
+                  <ng-template #exp>Expirada</ng-template>
+                </ion-col>
+                <ion-col size="4">
+                  <ion-button *ngIf="esActiva(r)" (click)="reanudar(r)" fill="outline" size="small">Reanudar</ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-footer>
+    <ion-grid class="ion-text-center ion-padding">
+      <ion-row class="ion-align-items-center">
+        <ion-col>
+          <p class="footer-text">App - Eventos</p>
+          <p class="footer-text">V 0.1 - 2025</p>
+        </ion-col>
+        <ion-col>
+          <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+          <p class="footer-text">© 2025. Todos los derechos reservados.</p>
+        </ion-col>
+        <ion-col>
+          <p class="footer-text"><strong>Equipo Desarrollo:</strong></p>
+          <p class="footer-text">James Marin - BED</p>
+          <p class="footer-text">Sebastian Marin - Fullstack</p>
+          <p class="footer-text">Pedro Melendez - FED y DBA</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+</ion-content>
+
+

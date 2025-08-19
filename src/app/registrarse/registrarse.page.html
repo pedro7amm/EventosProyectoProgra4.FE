@@ -1,0 +1,120 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-item>
+      <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo"></ion-img>
+      <ion-title>Registrarse</ion-title>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card color="light">
+    <ion-card-header>
+      <ion-card-title>Información del usuario</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form [formGroup]="usuarioForm" (ngSubmit)="registrarUsuario()">
+        <!-- Correo -->
+        <ion-item>
+          <ion-icon name="mail" slot="start"></ion-icon>
+          <ion-label position="floating">Correo electrónico</ion-label>
+          <ion-input type="email" formControlName="correoElectronico"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="usuarioForm.controls['correoElectronico'].invalid && usuarioForm.controls['correoElectronico'].touched">
+          <ion-text color="danger">
+            <p>El correo electrónico es requerido</p>
+          </ion-text>
+        </ion-item>
+        <!-- Contraseña -->
+        <ion-item>
+          <ion-icon name="lock-closed" slot="start"></ion-icon>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input type="password" formControlName="contrasenna"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="usuarioForm.controls['contrasenna'].invalid && usuarioForm.controls['contrasenna'].touched">
+          <ion-text color="danger">
+            <p>La contraseña es requerida y debe ser mayor a 5 digitos</p>
+          </ion-text>
+        </ion-item>
+
+        <!-- Nombre -->
+        <ion-item>
+          <ion-icon name="person" slot="start"></ion-icon>
+          <ion-label position="floating">Nombre</ion-label>
+          <ion-input type="text" formControlName="nombre"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="usuarioForm.controls['nombre'].invalid && usuarioForm.controls['nombre'].touched">
+          <ion-text color="danger">
+            <p>El nombre es requerido</p>
+          </ion-text>
+        </ion-item>
+
+        <!-- Apellido 1 -->
+        <ion-item>
+          <ion-icon name="person" slot="start"></ion-icon>
+          <ion-label position="floating">Apellido 1</ion-label>
+          <ion-input type="text" formControlName="apellido1"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="usuarioForm.controls['apellido1'].invalid && usuarioForm.controls['apellido1'].touched">
+          <ion-text color="danger">
+            <p>El apellido es requerido</p>
+          </ion-text>
+        </ion-item>
+
+        <!-- Apellido 2 -->
+        <ion-item>
+          <ion-icon name="person" slot="start"></ion-icon>
+          <ion-label position="floating">Apellido 2</ion-label>
+          <ion-input type="text" formControlName="apellido2"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="usuarioForm.controls['apellido2'].invalid && usuarioForm.controls['apellido2'].touched">
+          <ion-text color="danger">
+            <p>El apellido es requerido</p>
+          </ion-text>
+        </ion-item>
+
+        <!-- Fecha de registro -->
+        <ion-item>
+          <ion-icon name="calendar" slot="start"></ion-icon>
+          <ion-label position="floating">Fecha de registro</ion-label>
+          <ion-input [value]="usuarioForm.get('fechaRegistro')?.value | date:'dd/MM/yyyy'" readonly></ion-input>
+        </ion-item>
+
+        <!-- Botón registrar -->
+        <ion-button shape="round" expand="full" type="submit" [disabled]="!usuarioForm.valid">
+          Registrar usuario
+        </ion-button>
+      </form>
+
+      <ion-button fill="clear" size="small" routerLink="/login" class="ion-text-center ion-margin-top">
+        ¿Ya tienes una cuenta? Inicia sesión aquí
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-footer>
+    <ion-grid class="ion-text-center ion-padding">
+      <ion-row class="ion-align-items-center">
+  
+        <ion-col>
+          <p class="footer-text">App - Eventos</p>
+          <p class="footer-text">V 0.1 - 2025</p>
+        </ion-col>
+  
+        <ion-col>
+          <ion-img src="assets/img/logo App Porgra 4.png" alt="App Logo">
+          </ion-img>
+          <p class="footer-text">© 2025. Todos los derechos reservados.</p>
+        </ion-col>
+  
+        <ion-col>
+          <p class="footer-text"><strong>Equipo Desarrollo:</strong></p>
+          <p class="footer-text">James Marin - BED</p>
+          <p class="footer-text">Sebastian Marin - Fullstack</p>
+          <p class="footer-text">Pedro Melendez - FED y DBA</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+</ion-content>
